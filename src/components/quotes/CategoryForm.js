@@ -9,7 +9,9 @@ const CategoryForm = ({ categories, category, handleCategoryChange }) => {
       <select 
       id="category" 
       name="category" 
-      onChange={handleCategoryChange}>
+      value={category}
+      onChange={handleCategoryChange}
+      >
 
         {categories.map((category) => (
           <option key={category} value={category}>

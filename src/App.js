@@ -4,6 +4,7 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import "./App.css";
 import Quotes from "./components/quotes/Quotes";
+import FavoriteQuotes from "./components/quotes/FavoriteQuotes";
 
 function App() {
   const [quotes, setQuotes] = useState([]);
@@ -52,8 +53,17 @@ function App() {
       setFavoriteQuotes((prevFavorites) => [...prevFavorites, selectedQuote]);
       console.log("Added to favorites!");
     } else {
-      console.log("Max number of Favorite Quotes reached. Please delete one to add another!")
+      console.log(
+        "Max number of Favorite Quotes reached. Please delete one to add another!",
+      );
     }
+  };
+
+  const removeFromFavorites = (quoteId) => {
+    const updatedFavorites = favoriteQuotes.filter((quote) => {
+      return quote.id !== quoteId;
+    });
+    setFavoriteQuotes(updatedFavorites);
   };
 
   const filteredQuotes =
@@ -69,18 +79,11 @@ function App() {
     <div className="App">
       <Header />
       <main>
-        <section className="favorite-quotes">
-          <div className="wrapper quotes">
-          <h3>Top 3 favorite quotes</h3>
-          {favoriteQuotes.length > 0 && JSON.stringify(favoriteQuotes)}
-          <div className="favorite-quotes-description">
-            <p>
-              You can add up to three favorites by selecting from the options below. 
-              <br /> Once you choose, they will appear here.
-            </p>
-          </div>
-          </div>
-          </section>
+        <FavoriteQuotes
+          favoriteQuotes={favoriteQuotes}
+          maxFaves={maxFaves}
+          removeFromFavorites={removeFromFavorites}
+        />
         {loading ? (
           <Loader />
         ) : (
@@ -90,6 +93,7 @@ function App() {
             category={category}
             handleCategoryChange={handleCategoryChange}
             addToFavorites={addToFavorites}
+            favoriteQuotes={favoriteQuotes}
           />
         )}
       </main>

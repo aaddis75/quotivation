@@ -2,7 +2,7 @@ import React from "react";
 import QuoteCard from "./QuoteCard";
 import CategoryForm from "./CategoryForm";
 
-  const Quotes=({quotes, categories, category, handleCategoryChange, addToFavorites})=>{
+  const Quotes=({quotes, categories, category, handleCategoryChange, addToFavorites, favoriteQuotes})=>{
   return (
 <section className="all-quotes">
 <div className="quotes wrapper">
@@ -15,7 +15,7 @@ import CategoryForm from "./CategoryForm";
     category={category}
     handleCategoryChange={handleCategoryChange}/>
     {quotes.map((quote) => (
-  <QuoteCard key={quote.id} quote={quote} addToFavorites={addToFavorites} />
+  <QuoteCard key={quote.id} quote={quote} addToFavorites={addToFavorites} favoriteQuotes={favoriteQuotes}/>
 ))}
     </div>
   </section>
