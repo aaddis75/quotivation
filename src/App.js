@@ -11,7 +11,15 @@ function App() {
   const [quotes, setQuotes] = useState([]);
   const [loading, setLoading] = useState(false);
   const [category, setCategory] = useState("All");
-  const [favoriteQuotes, setFavoriteQuotes] = useState([]);
+  const [favoriteQuotes, setFavoriteQuotes] = useState(() => {
+    const storedFavorites = localStorage.getItem("favoriteQuotes");
+    if (storedFavorites !== null) {
+      return JSON.parse(storedFavorites);
+    }
+
+    return [];
+  });
+
   const maxFaves = 3;
   const [messageText, setMessageText] = useState("");
   const [showMessage, setShowMessage] = useState(false);
@@ -79,6 +87,10 @@ function App() {
       ? quotes
       : quotes.filter((quote) => quote.categories.includes(category));
 
+useEffect(() => {
+  localStorage.setItem("favoriteQuotes", JSON.stringify(favoriteQuotes));
+}, [favoriteQuotes]);
+
   useEffect(() => {
     fetchQuotes();
   }, []);
@@ -86,9 +98,7 @@ function App() {
   return (
     <div className="App">
       {showMessage && (
-        <Message messageText={messageText} 
-        removeMessage={removeMessage} 
-        />
+        <Message messageText={messageText} removeMessage={removeMessage} />
       )}
       <Header />
       <main>

@@ -8,7 +8,7 @@ import CategoryForm from "./CategoryForm";
 <div className="quotes wrapper">
   <div className="category-header">
   <h2>Pick your favorite quotes below.</h2>
-   <p>Browse through your collection of quotes</p>
+   <p>{category !== "All" && category} {quotes.length} {quotes.length === 1 ? "quote" : "quotes"}</p>
   </div>
     <CategoryForm
     categories={categories}
