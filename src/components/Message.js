@@ -8,7 +8,7 @@ const Message = ({ messageText, removeMessage }) => {
     return () => {
       clearTimeout(timer);
     };
-  }, []);
+  }, [removeMessage]);
 
   return (
     <div className="message">
